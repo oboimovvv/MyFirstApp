@@ -5,16 +5,28 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    >
+    android:background="@color/background_light">
 
     <TextView
+        android:id="@+id/question_text_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/question_text"
         android:textSize="@dimen/text_size_title"
+        android:textColor="@color/purple_500"
         android:padding="@dimen/padding_large"
         android:gravity="center"/>
 
+    <!-- Кнопки навигации с иконками -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+    </LinearLayout>
+
+    <!-- Кнопки ответов -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -35,8 +47,33 @@
             android:text="@string/false_button"
             android:textSize="@dimen/text_size_button"
             android:layout_margin="@dimen/margin_medium"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="353dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/prev_button"
+            android:layout_width="187dp"
+            android:layout_height="184dp"
+            android:layout_margin="@dimen/margin_medium"
+            android:drawableLeft="@drawable/arrow_left"
+            android:drawablePadding="8dp"
+            android:text="Назад"
+            android:textSize="@dimen/text_size_button" />
+
+        <Button
+            android:id="@+id/next_button"
+            android:layout_width="210dp"
+            android:layout_height="202dp"
+            android:layout_margin="@dimen/margin_medium"
+            android:drawableRight="@drawable/arrow_right"
+            android:drawablePadding="8dp"
+            android:text="Далее"
+            android:textSize="@dimen/text_size_button" />
 
     </LinearLayout>
 
 </LinearLayout>
-
