@@ -1,29 +1,31 @@
 package ru.oboimov.droidquest;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.os.PersistableBundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "QuestActivity";
     private static final String KEY_INDEX = "index";
+    private static final String KEY_DECEIVER = "deceiver";
+    private static final int REQUEST_CODE_DECEIT = 0;
 
     private Button mTrueButton;
     private Button mFalseButton;
     private Button mNextButton;
-    private Button mPrevButton;
+    private Button mDeceitButton;
     private TextView mQuestionTextView;
 
     private Question[] mQuestionBank;
     private int mCurrentIndex = 0;
+    private boolean mIsDeceiver = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,12 +47,13 @@ public class MainActivity extends AppCompatActivity {
         mFalseButton = findViewById(R.id.false_button);
         mQuestionTextView = findViewById(R.id.question_text_view);
         mNextButton = findViewById(R.id.next_button);
-        mPrevButton = findViewById(R.id.prev_button);
+        mDeceitButton = findViewById(R.id.deceit_button);
 
-        // Восстановление сохраненного индекса (если есть)
+        // Восстановление сохраненного индекса и флага обмана
         if (savedInstanceState != null) {
             mCurrentIndex = savedInstanceState.getInt(KEY_INDEX, 0);
-            Log.d(TAG, "Восстановлен индекс: " + mCurrentIndex);
+            mIsDeceiver = savedInstanceState.getBoolean(KEY_DECEIVER, false);
+            Log.d(TAG, "Восстановлен индекс: " + mCurrentIndex + ", обманщик: " + mIsDeceiver);
         }
 
         // Установка обработчиков
@@ -82,15 +85,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 mCurrentIndex = (mCurrentIndex + 1) % mQuestionBank.length;
-                updateQuestion();
-            }
-        });
-
-        // Кнопка "Назад"
-        mPrevButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                mCurrentIndex = (mCurrentIndex - 1 + mQuestionBank.length) % mQuestionBank.length;
+                mIsDeceiver = false;
                 updateQuestion();
             }
         });
@@ -100,7 +95,18 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 mCurrentIndex = (mCurrentIndex + 1) % mQuestionBank.length;
+                mIsDeceiver = false;
                 updateQuestion();
+            }
+        });
+
+        // Кнопка "Обмануть!"
+        mDeceitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean answerIsTrue = mQuestionBank[mCurrentIndex].isAnswerTrue();
+                Intent intent = DeceitActivity.newIntent(MainActivity.this, answerIsTrue);
+                startActivityForResult(intent, REQUEST_CODE_DECEIT);
             }
         });
     }
@@ -114,13 +120,43 @@ public class MainActivity extends AppCompatActivity {
         boolean answerIsTrue = mQuestionBank[mCurrentIndex].isAnswerTrue();
         int messageResId;
 
-        if (userPressedTrue == answerIsTrue) {
-            messageResId = R.string.correct_toast;
+        if (mIsDeceiver) {
+            messageResId = R.string.judgment_toast;
         } else {
-            messageResId = R.string.incorrect_toast;
+            if (userPressedTrue == answerIsTrue) {
+                messageResId = R.string.correct_toast;
+            } else {
+                messageResId = R.string.incorrect_toast;
+            }
         }
 
         Toast.makeText(this, messageResId, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (resultCode != RESULT_OK) {
+            return;
+        }
+
+        if (requestCode == REQUEST_CODE_DECEIT) {
+            if (data != null) {
+                mIsDeceiver = DeceitActivity.wasAnswerShown(data);
+                Log.d(TAG, "Результат: обманщик = " + mIsDeceiver);
+            }
+        }
+    }
+
+    // ========== Сохранение состояния ==========
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        Log.d(TAG, "onSaveInstanceState() вызван");
+        outState.putInt(KEY_INDEX, mCurrentIndex);
+        outState.putBoolean(KEY_DECEIVER, mIsDeceiver);
     }
 
     // ========== Методы жизненного цикла с логированием ==========
@@ -153,12 +189,5 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         Log.d(TAG, "onDestroy() вызван");
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        Log.d(TAG, "onSaveInstanceState() вызван");
-        outState.putInt(KEY_INDEX, mCurrentIndex);
     }
 }

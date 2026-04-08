@@ -4,7 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Вопрос по центру -->
     <TextView
         android:id="@+id/question_text_view"
         android:layout_width="wrap_content"
@@ -16,7 +15,7 @@
         android:padding="24dp"
         android:gravity="center"/>
 
-    <!-- Блок с кнопками "Да" и "Нет" по центру вертикально и горизонтально -->
+    <!-- Кнопки "Да" и "Нет" по центру -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -38,38 +37,46 @@
             android:text="@string/false_button"
             android:textSize="18sp"
             android:layout_margin="8dp"/>
-
     </LinearLayout>
 
-    <!-- Блок с кнопками "Назад" и "Далее" внизу -->
+    <!-- Кнопки навигации внизу -->
     <LinearLayout
-        android:layout_width="333dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="16dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
 
         <Button
             android:id="@+id/prev_button"
-            android:layout_width="145dp"
-            android:layout_height="129dp"
-            android:layout_margin="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/prev_button"
             android:drawableLeft="@drawable/arrow_left"
             android:drawablePadding="8dp"
-            android:text="Назад"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:layout_margin="8dp"/>
 
         <Button
             android:id="@+id/next_button"
-            android:layout_width="140dp"
-            android:layout_height="138dp"
-            android:layout_margin="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/next_button"
             android:drawableRight="@drawable/arrow_right"
             android:drawablePadding="8dp"
-            android:text="Далее"
-            android:textSize="18sp" />
-
+            android:textSize="18sp"
+            android:layout_margin="8dp"/>
     </LinearLayout>
 
-</FrameLayout>
+    <!-- Кнопка "Обмануть!" в правом верхнем углу -->
+    <Button
+        android:id="@+id/deceit_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|right"
+        android:text="@string/deceit_button"
+        android:textSize="14sp"
+        android:layout_margin="16dp"
+        android:backgroundTint="@android:color/holo_red_light"/>
 
+</FrameLayout>

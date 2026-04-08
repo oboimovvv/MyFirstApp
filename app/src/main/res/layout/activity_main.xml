@@ -38,6 +38,15 @@
             android:text="@string/false_button"
             android:textSize="@dimen/text_size_button" />
     </LinearLayout>
+    <!-- Новая кнопка "Обмануть!" -->
+    <Button
+        android:id="@+id/deceit_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/deceit_button"
+        android:textSize="18sp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@android:color/holo_red_light"/>
 
     <LinearLayout
         android:layout_width="wrap_content"
