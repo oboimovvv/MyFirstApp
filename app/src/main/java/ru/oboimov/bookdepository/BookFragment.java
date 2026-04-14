@@ -9,10 +9,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import androidx.fragment.app.Fragment;
+import java.util.UUID;
 
 public class BookFragment extends Fragment {
-
     private static final String TAG = "BookFragment";
+    public static final String EXTRA_BOOK_ID = "ru.ваша_фамилия.bookdepository.book_id";
+
     private Book mBook;
     private EditText mTitleField;
 
@@ -20,15 +22,31 @@ public class BookFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.d(TAG, "onCreate() вызван");
-        mBook = new Book();
+
+        // Получаем ID книги из аргументов или Intent
+        UUID bookId = null;
+        if (getArguments() != null) {
+            bookId = (UUID) getArguments().getSerializable(EXTRA_BOOK_ID);
+        } else if (getActivity() != null && getActivity().getIntent() != null) {
+            bookId = (UUID) getActivity().getIntent().getSerializableExtra(EXTRA_BOOK_ID);
+        }
+
+        // Загружаем книгу из BookLab
+        if (bookId != null) {
+            mBook = BookLab.get(getActivity()).getBook(bookId);
+        } else {
+            mBook = new Book();
+        }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         Log.d(TAG, "onCreateView() вызван");
         View view = inflater.inflate(R.layout.fragment_book, container, false);
+
         mTitleField = view.findViewById(R.id.book_title);
+        mTitleField.setText(mBook.getTitle());
+
         mTitleField.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -42,6 +60,7 @@ public class BookFragment extends Fragment {
             @Override
             public void afterTextChanged(Editable s) {}
         });
+
         return view;
     }
 
@@ -71,7 +90,6 @@ public class BookFragment extends Fragment {
             Log.d(TAG, "Сохраненное название: " + mBook.getTitle());
         }
     }
-
 
     @Override
     public void onDestroyView() {
