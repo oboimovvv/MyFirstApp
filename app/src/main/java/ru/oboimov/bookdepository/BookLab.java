@@ -11,6 +11,7 @@ public class BookLab {
 
     private BookLab(Context context) {
         mBooks = new ArrayList<>();
+        // Генерируем 100 тестовых книг
         for (int i = 0; i < 100; i++) {
             Book book = new Book();
             book.setTitle("Книга " + i);
@@ -30,7 +31,6 @@ public class BookLab {
         return mBooks;
     }
 
-    // Новый метод для получения книги по ID
     public Book getBook(UUID id) {
         for (Book book : mBooks) {
             if (book.getId().equals(id)) {
@@ -38,5 +38,20 @@ public class BookLab {
             }
         }
         return null;
+    }
+
+    // Метод для добавления новой книги
+    public void addBook(Book book) {
+        mBooks.add(book);
+    }
+
+    // Метод для удаления книги (для самостоятельного задания)
+    public void deleteBook(UUID id) {
+        for (Book book : mBooks) {
+            if (book.getId().equals(id)) {
+                mBooks.remove(book);
+                break;
+            }
+        }
     }
 }
